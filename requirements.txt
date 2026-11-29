@@ -1,0 +1,8 @@
+flask
+flask-cors
+pytest
+pytest_bdd
+locust
+gunicorn
+selenium
+webdriver-manager
