@@ -1,11 +1,16 @@
 import json
 from pathlib import Path
+import sys
 import pytest
 from pytest_bdd import given, parsers, scenario, then, when
 
-from .app import create_app
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-FEATURE_PATH = Path(__file__).parent / "features" / "increase_sum.feature"
+from app import create_app
+
+FEATURE_PATH = Path(__file__).resolve().parent / "features" / "increase_sum.feature"
 
 
 @pytest.fixture
