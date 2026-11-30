@@ -3,24 +3,22 @@ from pathlib import Path
 
 import pytest
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-import app as app_module  # noqa: E402
-
+from app import create_app
 
 @pytest.fixture
-def client():
-    flask_app = app_module.app
+def context():
+    """Shared state per scenario."""
+    return {}
+
+@pytest.fixture
+def client(context):
+    flask_app = create_app(initial_sum=0)
     flask_app.config["TESTING"] = True
-
-    # Reset in-memory cumulative sum if present between tests
-    if hasattr(app_module, "reset_sum"):
-        app_module.reset_sum()
-    elif hasattr(app_module, "cumulative_sum"):
-        app_module.cumulative_sum = 0
-
+    context["app"] = flask_app
     with flask_app.test_client() as test_client:
         yield test_client
 
