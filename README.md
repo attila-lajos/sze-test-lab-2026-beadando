@@ -29,6 +29,14 @@ pip install -r requirements.txt
 ## Feladatok
 
 ### 1. TDD és BDD Teszt fejlesztés
+Tesztek lokális futtatása:
+``` bash
+pytest
+```
+
+### 1.1 BDD tesztek
+Tesztek a `.\tests\feature` mappákban definiálva
+
 ### 2. Implementáció
 ### 3. API Teszt fejlesztés
 ### 4. UI Tesztelés
