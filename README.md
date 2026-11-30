@@ -86,6 +86,13 @@ Eredmény:
 
 
 ### 4. UI Tesztelés
+
+```bash
+.
+└── tests
+    └── test_ui.py
+```
+
 ### 5. Terheléses Tesztelés (Load Test)
 
 ## Beadandó Tartalma
