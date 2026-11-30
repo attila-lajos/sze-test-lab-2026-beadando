@@ -59,3 +59,7 @@ Generate unit test using pytest for a project using flask api where you can
 retrieve a cumulative sum from host/sum endpoint with GET
 you can add to the sum by sending a POST at host/sum/add endpoint
 the project has app.py on its root
+
+
+how to test in postman that a response with the key cumulative_sum is a number?
+

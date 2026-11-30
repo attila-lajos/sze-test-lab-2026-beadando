@@ -75,6 +75,13 @@ BDD tesztek:
 ```
 
 ### 3. API Teszt fejlesztés
+Postman json:
+```bash
+.
+└── Beadandó.postman_collection.json
+```
+
+
 ### 4. UI Tesztelés
 ### 5. Terheléses Tesztelés (Load Test)
 

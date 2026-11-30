@@ -1,0 +1,182 @@
+{
+	"info": {
+		"_postman_id": "788ba213-8f86-40d2-9684-9e06132cb4a2",
+		"name": "Beadandó",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60483949",
+		"_collection_link": "https://attila-lajos-9169713.postman.co/workspace/6662f303-d39a-47bc-8bd3-8387da9672cc/collection/60483949-788ba213-8f86-40d2-9684-9e06132cb4a2?action=share&source=collection_link&creator=60483949"
+	},
+	"item": [
+		{
+			"name": "Cumulative sum",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is numeric\", function () {",
+							"    pm.expect(pm.response.json()).to.have.key('cumulative_sum')",
+							"    pm.expect(pm.response.json().cumulative_sum).to.be.a(\"number\")",
+							"    pm.expect(Number.isFinite(pm.response.json().cumulative_sum)).to.be.true;",
+							"});",
+							"",
+							"pm.collectionVariables.set(\"initialValue\", Number(pm.response.json().cumulative_sum));",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/sum",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"sum"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add value",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"currentValue\", Number(JSON.parse(pm.request.body.raw).value));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"value\": 1}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/sum/add",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"sum",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test successful update",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"successful updated\", function () {",
+							"    const expected = pm.collectionVariables.get(\"initialValue\") + pm.collectionVariables.get(\"currentValue\");",
+							"    pm.expect(Number(pm.response.json().cumulative_sum)).equal(expected);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/sum",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"sum"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "phase",
+			"value": ""
+		},
+		{
+			"key": "initialValue",
+			"value": ""
+		},
+		{
+			"key": "currentValue",
+			"value": ""
+		}
+	]
+}
