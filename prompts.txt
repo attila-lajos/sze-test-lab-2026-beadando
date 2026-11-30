@@ -63,3 +63,12 @@ the project has app.py on its root
 
 how to test in postman that a response with the key cumulative_sum is a number?
 
+
+
+generate a pure html5 and css index.html file that connects to a flask backend
+endpoints are host/sum and host/add
+host/sum returns a json {"cumulative_sum": value}
+host/sum/add takes {"value": value} and returns {"cumulative_sum": value}
+backend code: <app.py>
+
+Could not load sum: NetworkError when attempting to fetch resource.

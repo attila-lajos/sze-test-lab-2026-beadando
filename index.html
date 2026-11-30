@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumulative Sum</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --error-bg: #fef2f2;
+      --error-text: #b91c1c;
+      --error-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .sum-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .sum-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .sum-value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 0.625rem;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.8rem;
+      font-size: 1rem;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 0.65rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 1rem;
+      min-height: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status.error {
+      padding: 0.6rem 0.75rem;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Cumulative Sum</h1>
+    <p class="subtitle">Flask backend client</p>
+
+    <section class="sum-box" aria-live="polite">
+      <span class="sum-label">Cumulative Sum</span>
+      <span id="cumulative-sum" class="sum-value">—</span>
+    </section>
+
+    <form id="add-form" class="add-form">
+      <input
+        id="value-input"
+        name="value"
+        type="number"
+        step="any"
+        placeholder="Enter a value"
+        aria-label="Value to add"
+        required
+      />
+      <button id="submit-btn" type="submit">Add</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // Set to e.g. "http://127.0.0.1:5000" if opening from a different origin/port
+    const HOST = "http://127.0.0.1:5000";
+
+    const sumEl = document.getElementById("cumulative-sum");
+    const formEl = document.getElementById("add-form");
+    const inputEl = document.getElementById("value-input");
+    const buttonEl = document.getElementById("submit-btn");
+    const statusEl = document.getElementById("status");
+
+    function setStatus(message, isError = false) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle("error", isError);
+    }
+
+    async function loadSum() {
+      setStatus("Loading sum...");
+      try {
+        const res = await fetch(`${HOST}/sum`);
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+        sumEl.textContent = data.cumulative_sum;
+        setStatus("");
+      } catch (err) {
+        setStatus(`Could not load sum: ${err.message}`, true);
+      }
+    }
+
+    formEl.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const raw = inputEl.value.trim();
+      const value = Number(raw);
+
+      if (raw === "" || !Number.isFinite(value)) {
+        setStatus("Please enter a valid number.", true);
+        return;
+      }
+
+      buttonEl.disabled = true;
+      setStatus("Sending value...");
+
+      try {
+        // Matches Flask's @app.post("/sum/add"); change to "/add" if using a /add route
+        const res = await fetch(`${HOST}/sum/add`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ value }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+        sumEl.textContent = data.cumulative_sum;
+        inputEl.value = "";
+        inputEl.focus();
+        setStatus(`Added ${value}.`);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, true);
+      } finally {
+        buttonEl.disabled = false;
+      }
+    });
+
+    loadSum();
+  </script>
+</body>
+</html>

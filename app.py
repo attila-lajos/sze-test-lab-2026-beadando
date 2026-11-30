@@ -1,8 +1,9 @@
 from flask import Flask, jsonify, request
-
+from flask_cors import CORS
 
 def create_app(initial_sum: float = 0) -> Flask:
     app = Flask(__name__)
+    CORS(app)
     app.config["CUMULATIVE_SUM"] = initial_sum
 
     @app.post("/sum/add")
