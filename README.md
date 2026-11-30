@@ -94,7 +94,7 @@ Eredmény:
 ```
 
 ### 5. Terheléses Tesztelés (Load Test)
-
+![alt text](locust.png)
 ## Beadandó Tartalma
 
 1. ✅ Alkalmazás forráskódja (pl. app.py, requirements.txt).
@@ -103,5 +103,5 @@ Eredmény:
 4. ✅ UI tesztek (test_ui.py).
 5. ✅ prompt.txt: Az AI-generáláshoz használt promptok és linkek.
 6. ✅ postman_collection.json: Az exportált Postman collection. (vagy azonos célú fájl)
-7. load_test.py (vagy azonos célú szkript): A terheléses teszt szkriptje.
+7. ✅ locustfile.py (vagy azonos célú szkript): A terheléses teszt szkriptje.
 8. ✅ Egy README.md fájl, amely leírja az alkalmazás és a tesztek futtatásának lépéseit és a teszt riportokat.
