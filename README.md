@@ -1,5 +1,7 @@
 # sze-test-lab-2026-beadando
 
+[![CI](https://github.com/attila-lajos/sze-test-lab-2026-beadando/actions/workflows/ci.yaml/badge.svg)](https://github.com/attila-lajos/sze-test-lab-2026-beadando/actions/workflows/ci.yaml)
+
 ## Projekt beállítása
 
 - Nyisd meg a Visual Studio Code alkalmazást
