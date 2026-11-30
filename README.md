@@ -35,44 +35,29 @@ Teszek a `.\tests` mappában implemtálva.
 
 Tesztek lokális futtatása:
 ``` bash
-pytest
+pytest tests
 ```
 
 ### 1.1 BDD tesztek
-Feature-ok a `.\tests\feature` mappákban definiálva:
-```bash
+Feature-ok a `.\tests\feature` mappákban definiálva.
 
-.
-└── tests
-    └── feature
-        ├── increase_sum.feature
-        └── retrieve_sum.feature
-```
-
-BDD tesztek:
-
-```bash
-.
-└── tests
-    ├── test_increase_sum.py
-    └── test_retrieve_sum.py
+Tesztek futtatása:
+``` bash
+pytest tests\test_increase_sum.py tests\test_retrieve_sum.py
 ```
 
 ### 1.2 TDD teszt
-
-```bash
-.
-└── tests
-    └── test_app.py
+Teszt futtatása
+``` bash
+pytest tests\app.py
 ```
 
 ### 2. Implementáció
-
-```bash
-
-.
-└── app.py
+Backend futtatása:
+``` bash
+flask run
 ```
+A lekérdezés elérési útvonala: http://localhost:5000/sum 
 
 ### 3. API Teszt fejlesztés
 Postman json:
@@ -86,14 +71,23 @@ Eredmény:
 
 
 ### 4. UI Tesztelés
-
+Frontend futtatása
 ```bash
-.
-└── tests
-    └── test_ui.py
+python -m http.server 9000
 ```
 
+után elérhető: http://localhost:9000 
+
+előkövetelmény a flask backend futása.
+
 ### 5. Terheléses Tesztelés (Load Test)
+Teszt futtatása:
+
+```bash
+locust -f locustfile.py
+```
+előkövetelmény a flask backend futása.
+
 ![alt text](locust.png)
 ## Beadandó Tartalma
 
