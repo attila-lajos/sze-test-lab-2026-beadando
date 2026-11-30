@@ -71,4 +71,14 @@ host/sum returns a json {"cumulative_sum": value}
 host/sum/add takes {"value": value} and returns {"cumulative_sum": value}
 backend code: <app.py>
 
+
+
 Could not load sum: NetworkError when attempting to fetch resource.
+
+
+
+
+give me a simple working copy of a selenium pytest that check if a sum value is present under the id: cumulative-sum
+where do i set the index.thml path?
+add a test button test that has the id: submit-btn, when pressed it sends the value from id: value-input
+set the app.config["CUMULATIVE_SUM"] to zero
