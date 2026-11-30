@@ -28,6 +28,20 @@ source ./venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### Futtatás
+Backend futtatása:
+``` bash
+flask run
+```
+A lekérdezés elérési útvonala: http://localhost:5000/sum 
+
+Frontend futtatása
+```bash
+python -m http.server 9000
+```
+
+után elérhető: http://localhost:9000 
+
 ## Feladatok
 
 ### 1. TDD és BDD Teszt fejlesztés
@@ -49,15 +63,10 @@ pytest tests\test_increase_sum.py tests\test_retrieve_sum.py
 ### 1.2 TDD teszt
 Teszt futtatása
 ``` bash
-pytest tests\app.py
+pytest tests\test_app.py
 ```
 
 ### 2. Implementáció
-Backend futtatása:
-``` bash
-flask run
-```
-A lekérdezés elérési útvonala: http://localhost:5000/sum 
 
 ### 3. API Teszt fejlesztés
 Postman json:
@@ -71,14 +80,11 @@ Eredmény:
 
 
 ### 4. UI Tesztelés
-Frontend futtatása
-```bash
-python -m http.server 9000
+Teszt futtatása
+``` bash
+pytest tests\test_ui.py
 ```
 
-után elérhető: http://localhost:9000 
-
-előkövetelmény a flask backend futása.
 
 ### 5. Terheléses Tesztelés (Load Test)
 Teszt futtatása:
