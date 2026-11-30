@@ -35,7 +35,9 @@ pytest
 ```
 
 ### 1.1 BDD tesztek
-Tesztek a `.\tests\feature` mappákban definiálva
+Feature-ok a `.\tests\feature` mappákban definiálva.
+
+Teszek a `.\tests` mappában implemtálva.
 
 ### 2. Implementáció
 ### 3. API Teszt fejlesztés
