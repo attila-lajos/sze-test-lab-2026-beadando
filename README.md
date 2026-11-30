@@ -40,26 +40,39 @@ pytest
 
 ### 1.1 BDD tesztek
 Feature-ok a `.\tests\feature` mappákban definiálva:
+```bash
+
 .
 └── tests
     └── feature
         ├── increase_sum.feature
         └── retrieve_sum.feature
+```
 
 BDD tesztek:
+
+```bash
 .
 └── tests
     ├── test_increase_sum.py
     └── test_retrieve_sum.py
+```
 
 ### 1.2 TDD teszt
+
+```bash
 .
 └── tests
     └── test_app.py
+```
 
 ### 2. Implementáció
+
+```bash
+
 .
 └── app.py
+```
 
 ### 3. API Teszt fejlesztés
 ### 4. UI Tesztelés
