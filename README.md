@@ -81,6 +81,9 @@ Postman json:
 └── Beadandó.postman_collection.json
 ```
 
+Eredmény:
+![alt text](postman_result.png)
+
 
 ### 4. UI Tesztelés
 ### 5. Terheléses Tesztelés (Load Test)
